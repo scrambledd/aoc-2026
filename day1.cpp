@@ -23,7 +23,6 @@ int main() {
 }
 
 std::vector<int> mostCommon(const std::vector<int>& ids) { 
-  int id;
   std::unordered_map<int, int> counts; 
   //std::vector<int> counts(1000, 0);
   
@@ -44,6 +43,7 @@ std::vector<int> mostCommon(const std::vector<int>& ids) {
   //sort IDs by count, highest first
   std::vector<std::pair<int, int>> idCount(counts.begin(), counts.end());
   std::sort(idCount.begin(), idCount.end(), [](const auto& a, const auto& b) {
+    // part 2: return a.second < b.second
     return a.second > b.second;
   });
 
@@ -54,6 +54,7 @@ std::vector<int> mostCommon(const std::vector<int>& ids) {
 
   return result;
 
+  
 }
 
 
